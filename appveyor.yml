@@ -48,7 +48,7 @@ before_deploy:
 deploy:
   artifact: /.*\.zip/
   auth_token:
-    secure: "zfIWpn1elwYS+bre7LWCGHxaUqv63BZxSLZYhm7YxAt9fIRCUIL2pWcvtRILj8DG"
+    secure: "QwV9dhhrhsK6m2qNf197vrW5vOVL8BHys7stZU22KuF6PUze0ny+4WKRKMmE4Bg8HeFt72QCSYSj0GymmYXy4m9XVndCVPh2goXSxO2v1rGpEnS+9RLFzd3xUph0hwUD"
   description: ''
   on:
     RUST_VERSION: stable
