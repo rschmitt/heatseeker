@@ -6,7 +6,6 @@ description = "A fast, robust, and portable fuzzy finder."
 license = "MIT"
 readme = "README.md"
 documentation = "https://github.com/rschmitt/heatseeker"
-homepage = "https://github.com/rschmitt/heatseeker"
 repository = "https://github.com/rschmitt/heatseeker"
 build = "build.rs"
 exclude = ["/ci/*", "/Cross.toml", "/VERIFICATION.txt", "*.nuspec", "*.bat", "*.rb", "*.yml"]
