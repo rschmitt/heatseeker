@@ -41,19 +41,8 @@ test_script:
       cargo run --target %TARGET% --release -- -v
     )
 
-before_deploy:
-  - cargo rustc --target %TARGET% --release --bin hs
-  - ps: ci\before_deploy.ps1
-
-deploy:
-  artifact: /.*\.zip/
-  auth_token:
-    secure: "QwV9dhhrhsK6m2qNf197vrW5vOVL8BHys7stZU22KuF6PUze0ny+4WKRKMmE4Bg8HeFt72QCSYSj0GymmYXy4m9XVndCVPh2goXSxO2v1rGpEnS+9RLFzd3xUph0hwUD"
-  description: ''
-  on:
-    RUST_VERSION: stable
-    appveyor_repo_tag: true
-  provider: GitHub
+# GitHub Actions / dist now owns tagged release builds and publishing.
+skip_tags: true
 
 cache:
   - C:\Users\appveyor\.cargo\registry
@@ -61,8 +50,6 @@ cache:
 
 branches:
   only:
-    # Release tags
-    - /^v\d+\.\d+\.\d+.*$/
     - master
 
 notifications:

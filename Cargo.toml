@@ -46,3 +46,7 @@ built = { version = "0.9", features = ["git2", "jiff"] }
 
 [profile.release]
 lto = true
+
+# Release packaging uses the same optimization settings as cargo build --release.
+[profile.dist]
+inherits = "release"
