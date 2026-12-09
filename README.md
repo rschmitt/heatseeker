@@ -1,5 +1,5 @@
-[![Linux Build Status](https://app.travis-ci.com/rschmitt/heatseeker.svg?branch=master)](https://app.travis-ci.com/rschmitt/heatseeker)
-[![Windows Build Status](https://ci.appveyor.com/api/projects/status/github/rschmitt/heatseeker?svg=true)](https://ci.appveyor.com/project/rschmitt/heatseeker)
+[![CI](https://github.com/rschmitt/heatseeker/actions/workflows/ci.yml/badge.svg)](https://github.com/rschmitt/heatseeker/actions/workflows/ci.yml)
+[![Release](https://github.com/rschmitt/heatseeker/actions/workflows/release.yml/badge.svg)](https://github.com/rschmitt/heatseeker/actions/workflows/release.yml)
 
 ![ps-readline-demo](https://cloud.githubusercontent.com/assets/3725049/8273451/0ac04144-1824-11e5-8338-99e4b861c898.gif)
 
