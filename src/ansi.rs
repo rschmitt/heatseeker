@@ -3,10 +3,11 @@ use crate::screen::Key::{
     Backspace, Char, Control, Down, End, Enter, Home, PgDown, PgUp, Resize, ShiftTab, Tab, Up,
 };
 use crate::{ansi, logging};
+use core::fmt::NumBuffer;
 
 pub fn cursor_up(lines: u16, buf: &mut [u8; 16]) -> &[u8] {
-    let mut itoa_buf = itoa::Buffer::new();
-    let s = itoa_buf.format(lines);
+    let mut num_buf = NumBuffer::new();
+    let s = lines.format_into(&mut num_buf);
     let len = 2 + s.len() + 1;
     buf[0] = 27;
     buf[1] = b'[';
@@ -16,8 +17,8 @@ pub fn cursor_up(lines: u16, buf: &mut [u8; 16]) -> &[u8] {
 }
 
 pub fn cursor_right(lines: u16, buf: &mut [u8; 16]) -> &[u8] {
-    let mut itoa_buf = itoa::Buffer::new();
-    let s = itoa_buf.format(lines);
+    let mut num_buf = NumBuffer::new();
+    let s = lines.format_into(&mut num_buf);
     let len = 2 + s.len() + 1;
     buf[0] = 27;
     buf[1] = b'[';

@@ -20,14 +20,13 @@ indexmap = "2"
 unicode-width = "0.2"
 clap = { version = "4", features = ["derive"] }
 rayon = "1"
-itoa = "1"
 
 [target.'cfg(not(windows))'.dependencies]
 libc = "0.2"
 signal-hook = "0.4"
 
 [target.'cfg(windows)'.dependencies.windows]
-version = "^0.62"
+version = "^0.101"
 features = [
     "Win32",
     "Win32_Foundation",
@@ -43,8 +42,7 @@ features = [
 ]
 
 [build-dependencies]
-chrono = "0.4"
-built = { version = "0.8", features = ["git2", "chrono"] }
+built = { version = "0.9", features = ["git2", "jiff"] }
 
 [profile.release]
 lto = true
