@@ -1,0 +1,13 @@
+# dist inserts these steps before building each platform's release artifacts.
+- name: Update stable Rust
+  run: rustup toolchain install stable --profile minimal --no-self-update
+- name: Select stable Rust
+  run: rustup default stable
+- name: Install release target
+  run: rustup target add ${{ matrix.targets[0] }}
+- name: Test debug build for release target
+  run: cargo test --locked --target ${{ matrix.targets[0] }}
+- name: Test distribution build for release target
+  run: cargo test --locked --profile dist --target ${{ matrix.targets[0] }}
+- name: Check distribution CLI
+  run: cargo run --locked --profile dist --target ${{ matrix.targets[0] }} -- -v
