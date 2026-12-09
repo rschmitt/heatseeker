@@ -235,12 +235,15 @@ fn console_winsize(conout: HANDLE) -> Option<(u16, u16)> {
 
 #[cfg(test)]
 mod tests {
+    use std::io::{self, IsTerminal};
+
     use super::console_winsize;
     use windows::Win32::System::Console::{GetStdHandle, STD_OUTPUT_HANDLE};
 
     #[test]
     fn winsize_test() {
-        if option_env!("APPVEYOR").is_some() || option_env!("TRAVIS").is_some() {
+        if !io::stdout().is_terminal() {
+            // Skip when stdout is not an interactive console (e.g., CI runners).
             return;
         }
         let conout = unsafe { GetStdHandle(STD_OUTPUT_HANDLE).unwrap() };
